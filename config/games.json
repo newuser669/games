@@ -348,5 +348,43 @@
     "link": "projects/worlds-hardest-game-2/index.html",
     "imgSrc": "projects/worlds-hardest-game-2/the-worlds-hardest-game-2.jpg",
     "title": "World's Hardest Game 2"
+  },
+  {
+    "link": "https://kodub.com/apps/polytrack",
+    "imgSrc": "https://www.kodub.com/apps/polytrack/image",
+    "title": "PolyTrack"
+  },
+  {
+    "link": "https://www.nytimes.com/games/wordle/index.html",
+    "imgSrc": "https://www.nytimes.com/games-assets/v2/assets/wordle/wordle_og_1200x630.png",
+    "title": "Wordle"
+  },
+  {
+    "link": "https://globle-game.com",
+    "imgSrc": "https://globle-game.com/globle-preview.png",
+    "title": "Globle"
+  },
+  {
+    "link": "https://www.minutecryptic.com",
+    "title": "Minute Cryptic"
+  },
+  {
+    "link": "https://krillion.io",
+    "imgSrc": "https://krillion.io/og.png",
+    "title": "Krillion"
+  },
+  {
+    "link": "https://www.washingtonpost.com/games/crossword",
+    "title": "Washington Post Crossword"
+  },
+  {
+    "link": "https://rngdle.com",
+    "imgSrc": "https://rngdle.com/favicon/web-app-manifest-192x192.png",
+    "title": "RNGdle"
+  },
+  {
+    "link": "https://geocore.fun",
+    "imgSrc": "https://www.geocore.fun/assets/branding/share-globe.jpg",
+    "title": "Geocore"
   }
 ]

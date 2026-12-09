@@ -10,6 +10,7 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
   <header class="site-header">
     <h1 class="logo">games<span>in</span>class</h1>
     <label class="search-box">
@@ -17,6 +18,27 @@
       <input id="search" type="search" placeholder="Search games…" autocomplete="off">
     </label>
   </header>
+  <script>
+    /* Arm the load-in intro before first paint: park the logo centre-screen
+       (scaled up a touch); app.js glides it home. The fallback timer
+       releases it even if app.js never loads. */
+    (function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var logo = document.querySelector(".logo");
+      if (!logo) return;
+      var r = logo.getBoundingClientRect();
+      var dx = window.innerWidth / 2 - (r.left + r.width / 2);
+      var dy = window.innerHeight / 2 - (r.top + r.height / 2);
+      logo.style.transform = "translate(" + dx + "px, " + dy + "px) scale(1.4)";
+      document.body.classList.add("intro");
+      window.__introArmed = true;
+      window.__introFallback = setTimeout(function () {
+        logo.style.transition = "transform 0.65s cubic-bezier(0.22, 0.9, 0.26, 1)";
+        logo.style.transform = "";
+        document.body.classList.add("intro-on");
+      }, 1600);
+    })();
+  </script>
 
   <main>
     <!-- Ron's call, 2026-11-24: no favourites section, no separate daily

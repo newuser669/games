@@ -33,14 +33,40 @@ body {
   white-space: nowrap;
 }
 
+/* The 404 page's pipes, as a fixed backdrop (drawn by app.js). */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--bg);
+  background: rgba(14, 17, 22, 0.86);
   border-bottom: 1px solid var(--border);
   padding: 1.5rem 1rem 1rem;
   text-align: center;
+}
+
+/* Load-in intro: while armed, everything but the logo waits faded and a
+   touch low; "intro-on" releases it as the logo glides home. */
+body.intro .logo { will-change: transform; }
+body.intro .search-box,
+body.intro main,
+body.intro .site-footer {
+  opacity: 0;
+  transform: translateY(10px);
+}
+body.intro.intro-on .search-box,
+body.intro.intro-on main,
+body.intro.intro-on .site-footer {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s ease 0.12s, transform 0.45s ease 0.12s;
 }
 
 .search-box { display: block; margin-top: 1.1rem; }

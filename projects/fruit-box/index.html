@@ -24,7 +24,11 @@ function init() {
 	var comp = AdobeAn.getComposition("7475C6A158E3BF4B8C03C4B79FFD5BA3");
 	var lib = comp.getLibrary();
 	var loader = new createjs.LoadQueue(false);
-	loader.addEventListener("fileload", function(evt){ handleFileLoad(evt, comp); });
+	window.__dbg = function(m){ var d = document.getElementById("_preload_div_"); if (d) d.textContent = m; };
+	window.addEventListener("error", function(e){ window.__dbg("JS ERROR: " + (e.message || e.type)); });
+	loader.addEventListener("fileload", function(evt){ handleFileLoad(evt, comp); window.__dbg("loaded: " + evt.item.src); });
+	loader.addEventListener("error", function(evt){ window.__dbg("LOAD ERROR: " + (evt.data && evt.data.src) + " type=" + (evt.data && evt.data.type)); });
+	loader.addEventListener("progress", function(evt){ window.__dbg("progress " + Math.round(evt.progress * 100) + "% loaded=" + evt.loaded + " total=" + evt.total); });
 	loader.addEventListener("complete", function(evt){ handleComplete(evt, comp); });
 	// GameSaien's own game files, loaded direct — no portal wrapper.
 	var manifest = lib.properties.manifest.map(function(item){
@@ -75,7 +79,7 @@ function funLoadWebFont() {
 	<div id="animation_container">
 		<canvas id="canvas" width="720" height="470"></canvas>
 		<div id="dom_overlay_container"></div>
-		<div id="_preload_div_">Loading…</div>
+		<div id="_preload_div_">Loading… (debug)</div>
 	</div>
 </body>
 </html>

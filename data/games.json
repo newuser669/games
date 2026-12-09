@@ -100,6 +100,11 @@
     "cover": "projects/complex.png"
   },
   {
+    "name": "Fruit Box",
+    "path": "projects/fruit-box/index.html",
+    "cover": "https://en.gamesaien.com/game/fruit_box/images/titleEnglish.png"
+  },
+  {
     "name": "Geocore",
     "path": "https://geocore.fun",
     "cover": "https://www.geocore.fun/assets/branding/share-globe.jpg"

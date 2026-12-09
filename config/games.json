@@ -100,14 +100,24 @@
     "title": "Fleeing the Complex"
   },
   {
-    "link": "https://www.worldguessr.com",
-    "imgSrc": "https://www.worldguessr.com/worldguessr-1200x630.png",
-    "title": "WorldGuessr"
+    "title": "Fruit Box",
+    "link": "projects/fruit-box/index.html",
+    "imgSrc": "https://en.gamesaien.com/game/fruit_box/images/titleEnglish.png"
+  },
+  {
+    "link": "https://geocore.fun",
+    "imgSrc": "https://www.geocore.fun/assets/branding/share-globe.jpg",
+    "title": "Geocore"
   },
   {
     "link": "projects/geodash/index.html",
     "imgSrc": "projects/geodash/geoscratchicon.png",
     "title": "Geometry Dash (Scratch)"
+  },
+  {
+    "link": "https://globle-game.com",
+    "imgSrc": "https://globle-game.com/globle-preview.png",
+    "title": "Globle"
   },
   {
     "link": "projects/google-feud/index.html",
@@ -165,6 +175,11 @@
     "title": "Jetpack Joyride"
   },
   {
+    "link": "https://krillion.io",
+    "imgSrc": "https://krillion.io/og.png",
+    "title": "Krillion"
+  },
+  {
     "link": "projects/krunker/index.html",
     "imgSrc": "projects/krunker/img/krunker-io.jpg",
     "title": "Krunker"
@@ -195,6 +210,10 @@
     "title": "Minesweeper"
   },
   {
+    "link": "https://www.minutecryptic.com",
+    "title": "Minute Cryptic"
+  },
+  {
     "link": "https://monkeytype.com",
     "imgSrc": "projects/monkey.jpg",
     "title": "Monkeytype"
@@ -220,19 +239,24 @@
     "title": "MotoX3M Winter"
   },
   {
-    "link": "projects/paperclip/index.html",
-    "imgSrc": "projects/paperclips.png",
-    "title": "Universal Paperclips"
-  },
-  {
     "link": "https://paper-io.com",
     "imgSrc": "projects/paperio2/images/icon512.png",
     "title": "Paper.io"
   },
   {
+    "link": "https://kodub.com/apps/polytrack",
+    "imgSrc": "https://www.kodub.com/apps/polytrack/image",
+    "title": "PolyTrack"
+  },
+  {
     "link": "projects/portalflash/index.html",
     "imgSrc": "projects/portalflash/portaltheflashversion.jpg",
     "title": "Portal (Flash)"
+  },
+  {
+    "link": "https://rngdle.com",
+    "imgSrc": "https://rngdle.com/favicon/web-app-manifest-192x192.png",
+    "title": "RNGdle"
   },
   {
     "link": "https://now.gg/iframe/snippet?app_pkg=com.roblox.client&partner=gamenora",
@@ -325,6 +349,15 @@
     "title": "This Is The Only Level"
   },
   {
+    "link": "projects/paperclip/index.html",
+    "imgSrc": "projects/paperclips.png",
+    "title": "Universal Paperclips"
+  },
+  {
+    "link": "https://www.washingtonpost.com/games/crossword",
+    "title": "Washington Post Crossword"
+  },
+  {
     "link": "https://ncase.itch.io/wbwwb",
     "imgSrc": "projects/wbwwb-master/wbwwb.png",
     "title": "We Become What We Behold"
@@ -340,6 +373,11 @@
     "title": "What Beats Rock?"
   },
   {
+    "link": "https://www.nytimes.com/games/wordle/index.html",
+    "imgSrc": "https://www.nytimes.com/games-assets/v2/assets/wordle/wordle_og_1200x630.png",
+    "title": "Wordle"
+  },
+  {
     "link": "projects/worlds-hardest-game/index.html",
     "imgSrc": "projects/worlds-hardest-game/images/splash.jpg",
     "title": "World's Hardest Game"
@@ -350,41 +388,8 @@
     "title": "World's Hardest Game 2"
   },
   {
-    "link": "https://kodub.com/apps/polytrack",
-    "imgSrc": "https://www.kodub.com/apps/polytrack/image",
-    "title": "PolyTrack"
-  },
-  {
-    "link": "https://www.nytimes.com/games/wordle/index.html",
-    "imgSrc": "https://www.nytimes.com/games-assets/v2/assets/wordle/wordle_og_1200x630.png",
-    "title": "Wordle"
-  },
-  {
-    "link": "https://globle-game.com",
-    "imgSrc": "https://globle-game.com/globle-preview.png",
-    "title": "Globle"
-  },
-  {
-    "link": "https://www.minutecryptic.com",
-    "title": "Minute Cryptic"
-  },
-  {
-    "link": "https://krillion.io",
-    "imgSrc": "https://krillion.io/og.png",
-    "title": "Krillion"
-  },
-  {
-    "link": "https://www.washingtonpost.com/games/crossword",
-    "title": "Washington Post Crossword"
-  },
-  {
-    "link": "https://rngdle.com",
-    "imgSrc": "https://rngdle.com/favicon/web-app-manifest-192x192.png",
-    "title": "RNGdle"
-  },
-  {
-    "link": "https://geocore.fun",
-    "imgSrc": "https://www.geocore.fun/assets/branding/share-globe.jpg",
-    "title": "Geocore"
+    "link": "https://www.worldguessr.com",
+    "imgSrc": "https://www.worldguessr.com/worldguessr-1200x630.png",
+    "title": "WorldGuessr"
   }
 ]

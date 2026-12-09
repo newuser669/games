@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fruit Box</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #111; }
+  body { display: flex; justify-content: center; }
+  #animation_container { position: relative; background-color: rgba(255,255,255,1.00); width: 720px; height: 470px; }
+  #canvas { position: absolute; display: block; background-color: rgba(255,255,255,1.00); }
+  #dom_overlay_container { pointer-events: none; overflow: hidden; width: 720px; height: 470px; position: absolute; left: 0; top: 0; display: block; }
+  #_preload_div_ { position: absolute; left: 0; top: 0; width: 720px; height: 470px; display: flex; align-items: center; justify-content: center; font-family: sans-serif; color: #666; }
+</style>
+<script src="webfont.js"></script>
+<script src="createjs-1.0.0.min.js"></script>
+<script src="fruit_box_a_006_o.js"></script>
+<script>
+var canvas, stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
+
+function init() {
+	canvas = document.getElementById("canvas");
+	anim_container = document.getElementById("animation_container");
+	dom_overlay_container = document.getElementById("dom_overlay_container");
+	var comp = AdobeAn.getComposition("7475C6A158E3BF4B8C03C4B79FFD5BA3");
+	var lib = comp.getLibrary();
+	var loader = new createjs.LoadQueue(false);
+	loader.addEventListener("fileload", function(evt){ handleFileLoad(evt, comp); });
+	loader.addEventListener("complete", function(evt){ handleComplete(evt, comp); });
+	// GameSaien's own game files, loaded direct — no portal wrapper.
+	var manifest = lib.properties.manifest.map(function(item){
+		return { src: "https://en.gamesaien.com/game/fruit_box/" + item.src, id: item.id, type: item.type };
+	});
+	loader.loadManifest(manifest);
+}
+
+function handleFileLoad(evt, comp) {
+	var images = comp.getImages();
+	if (evt && (evt.item.type == "image")) { images[evt.item.id] = evt.result; }
+}
+
+function handleComplete(evt, comp) {
+	var lib = comp.getLibrary();
+	var ss = comp.getSpriteSheet();
+	var queue = evt.target;
+	var ssMetadata = lib.ssMetadata;
+	for (var i = 0; i < ssMetadata.length; i++) {
+		ss[ssMetadata[i].name] = new createjs.SpriteSheet({ "images": [queue.getResult(ssMetadata[i].name)], "frames": ssMetadata[i].frames });
+	}
+	var preloaderDiv = document.getElementById("_preload_div_");
+	preloaderDiv.style.display = 'none';
+	dom_overlay_container.style.display = canvas.style.display = 'block';
+	exportRoot = new lib.fruit_box_a_006();
+	stage = new lib.Stage(canvas);
+	fnStartAnimation = function() {
+		stage.addChild(exportRoot);
+		createjs.Ticker.setFPS(lib.properties.fps);
+		createjs.Ticker.addEventListener("tick", stage);
+	}
+	AdobeAn.makeResponsive(false, 'both', false, 1, [canvas, anim_container, dom_overlay_container]);
+	AdobeAn.compositionLoaded(lib.properties.id);
+	fnStartAnimation();
+}
+
+function funLoadWebFont() {
+	WebFont.load({
+		custom: {
+			families: ["subset_2019_06_10"],
+			urls: ["https://en.gamesaien.com/game/files/gamepage-css/webfont.css"]
+		}
+	});
+}
+</script>
+</head>
+<body onload="init(); funLoadWebFont();">
+	<div id="animation_container">
+		<canvas id="canvas" width="720" height="470"></canvas>
+		<div id="dom_overlay_container"></div>
+		<div id="_preload_div_">Loading…</div>
+	</div>
+</body>
+</html>

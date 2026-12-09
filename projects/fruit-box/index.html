@@ -2,6 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>
+window.__stage = "head";
+window.__setStatus = function (m) { var d = document.getElementById("_preload_div_"); if (d) d.textContent = m; };
+window.addEventListener("error", function (e) { window.__setStatus("JS ERROR @ " + window.__stage + ": " + (e.message || e.type)); }, true);
+setTimeout(function () { window.__setStatus("WATCHDOG stage=" + window.__stage); }, 6000);
+</script>
 <title>Fruit Box</title>
 <style>
   html, body { margin: 0; padding: 0; background: #111; }
@@ -18,23 +24,26 @@
 var canvas, stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
 
 function init() {
+	window.__stage = "init entered";
 	canvas = document.getElementById("canvas");
 	anim_container = document.getElementById("animation_container");
 	dom_overlay_container = document.getElementById("dom_overlay_container");
+	window.__stage = "before getComposition, AdobeAn=" + typeof AdobeAn + " createjs=" + typeof createjs;
 	var comp = AdobeAn.getComposition("7475C6A158E3BF4B8C03C4B79FFD5BA3");
+	window.__stage = "comp ok";
 	var lib = comp.getLibrary();
 	var loader = new createjs.LoadQueue(false);
-	window.__dbg = function(m){ var d = document.getElementById("_preload_div_"); if (d) d.textContent = m; };
-	window.addEventListener("error", function(e){ window.__dbg("JS ERROR: " + (e.message || e.type)); });
-	loader.addEventListener("fileload", function(evt){ handleFileLoad(evt, comp); window.__dbg("loaded: " + evt.item.src); });
-	loader.addEventListener("error", function(evt){ window.__dbg("LOAD ERROR: " + (evt.data && evt.data.src) + " type=" + (evt.data && evt.data.type)); });
-	loader.addEventListener("progress", function(evt){ window.__dbg("progress " + Math.round(evt.progress * 100) + "% loaded=" + evt.loaded + " total=" + evt.total); });
+	loader.addEventListener("fileload", function(evt){ handleFileLoad(evt, comp); });
 	loader.addEventListener("complete", function(evt){ handleComplete(evt, comp); });
 	// GameSaien's own game files, loaded direct — no portal wrapper.
 	var manifest = lib.properties.manifest.map(function(item){
 		return { src: "https://en.gamesaien.com/game/fruit_box/" + item.src, id: item.id, type: item.type };
 	});
+	window.__stage = "loader ready, items=" + manifest.length;
+	loader.addEventListener("progress", function(evt){ window.__setStatus("progress " + Math.round(evt.progress*100) + "%"); });
+	loader.addEventListener("error", function(evt){ window.__setStatus("LOAD ERROR: " + (evt.data && evt.data.src)); });
 	loader.loadManifest(manifest);
+	window.__stage = "loadManifest called";
 }
 
 function handleFileLoad(evt, comp) {
@@ -79,7 +88,7 @@ function funLoadWebFont() {
 	<div id="animation_container">
 		<canvas id="canvas" width="720" height="470"></canvas>
 		<div id="dom_overlay_container"></div>
-		<div id="_preload_div_">Loading… (debug)</div>
+		<div id="_preload_div_">Loading… (debug2)</div>
 	</div>
 </body>
 </html>

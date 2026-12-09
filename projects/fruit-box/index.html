@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <script>
 window.__stage = "head";
+window.__err = "";
 window.__setStatus = function (m) { var d = document.getElementById("_preload_div_"); if (d) d.textContent = m; };
-window.addEventListener("error", function (e) { window.__setStatus("JS ERROR @ " + window.__stage + ": " + (e.message || e.type)); }, true);
-setTimeout(function () { window.__setStatus("WATCHDOG stage=" + window.__stage); }, 6000);
+window.addEventListener("error", function (e) { window.__err = (e.message || e.type) + ""; window.__setStatus("JS ERROR @ " + window.__stage + ": " + window.__err); }, true);
+setTimeout(function () { window.__setStatus("WATCHDOG stage=" + window.__stage + " err=" + window.__err); }, 6000);
 </script>
 <title>Fruit Box</title>
 <style>
@@ -28,10 +29,12 @@ function init() {
 	canvas = document.getElementById("canvas");
 	anim_container = document.getElementById("animation_container");
 	dom_overlay_container = document.getElementById("dom_overlay_container");
-	window.__stage = "before getComposition, AdobeAn=" + typeof AdobeAn + " createjs=" + typeof createjs;
+	window.__stage = "pre-getComposition";
 	var comp = AdobeAn.getComposition("7475C6A158E3BF4B8C03C4B79FFD5BA3");
-	window.__stage = "comp ok";
+	window.__stage = "comp=" + (comp ? "object" : String(comp));
+	window.__stage = "pre-getLibrary";
 	var lib = comp.getLibrary();
+	window.__stage = "lib ok";
 	var loader = new createjs.LoadQueue(false);
 	loader.addEventListener("fileload", function(evt){ handleFileLoad(evt, comp); });
 	loader.addEventListener("complete", function(evt){ handleComplete(evt, comp); });
@@ -39,11 +42,11 @@ function init() {
 	var manifest = lib.properties.manifest.map(function(item){
 		return { src: "https://en.gamesaien.com/game/fruit_box/" + item.src, id: item.id, type: item.type };
 	});
-	window.__stage = "loader ready, items=" + manifest.length;
 	loader.addEventListener("progress", function(evt){ window.__setStatus("progress " + Math.round(evt.progress*100) + "%"); });
 	loader.addEventListener("error", function(evt){ window.__setStatus("LOAD ERROR: " + (evt.data && evt.data.src)); });
+	window.__stage = "pre-loadManifest items=" + manifest.length + " first=" + (manifest[0] && manifest[0].src);
 	loader.loadManifest(manifest);
-	window.__stage = "loadManifest called";
+	window.__stage = "loadManifest returned";
 }
 
 function handleFileLoad(evt, comp) {
@@ -88,7 +91,7 @@ function funLoadWebFont() {
 	<div id="animation_container">
 		<canvas id="canvas" width="720" height="470"></canvas>
 		<div id="dom_overlay_container"></div>
-		<div id="_preload_div_">Loading… (debug2)</div>
+		<div id="_preload_div_">Loading… (debug3)</div>
 	</div>
 </body>
 </html>
